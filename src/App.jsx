@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import Cemetery from "./Publications/Cemetery/Cemetery";
+import Reclamation from "./Publications/Reclamation/Reclamation";
 
 import {
   BrowserRouter,
@@ -351,6 +352,10 @@ function App() {
           <Route path="/portfolio" element={<Portfolio />} />
           <Route path="/packages" element={<Packages />} />
           <Route path="/what-the-dead-can-teach-us" element={<Cemetery />} />
+          <Route
+            path="/reclamation-reuse-resurrection"
+            element={<Reclamation />}
+          />
         </Route>
       </Routes>
     </BrowserRouter>
@@ -582,6 +587,26 @@ function Home() {
           <div className="news-grid">
             {[
               {
+                category: "CONSERVATION",
+                publication: "Hill & Haven",
+                date: "October 30, 2026",
+                title:
+                  "Reclamation, Reuse, and the Resurrection of American Landscapes",
+                excerpt:
+                  "From Appalachian folklore and abandoned mining communities to hydroelectric power and public recreation, a look at how landscapes can find new purpose.",
+                url: "/reclamation-reuse-resurrection",
+              },
+              {
+                category: "LAND MANAGEMENT & CONSERVATION",
+                publication: "Hill & Haven",
+                date: "October 23, 2026",
+                title: "What the Dead Can Teach Us About Land Management",
+                excerpt:
+                  "How America's historic cemeteries became unexpected spaces for conservation, biodiversity, and public land management.",
+                url: "/what-the-dead-can-teach-us",
+              },
+
+              {
                 category: "ENERGY & ENVIRONMENT",
 
                 publication: "RealClear Energy",
@@ -594,16 +619,6 @@ function Home() {
                   "A perspective on responsible coal production, conservation, and the future of natural resource management.",
 
                 url: "https://www.realclearenergy.org/articles/2026/10/14/im_an_environmentalist_and_i_wont_abandon_coal_1211731.html",
-              },
-
-              {
-                category: "LAND MANAGEMENT & CONSERVATION",
-                publication: "Hill & Haven",
-                date: "October 23, 2026",
-                title: "What the Dead Can Teach Us About Land Management",
-                excerpt:
-                  "How America's historic cemeteries became unexpected spaces for conservation, biodiversity, and public land management.",
-                url: "/what-the-dead-can-teach-us",
               },
             ].map((article, index) => (
               <article className="news-card" key={index}>

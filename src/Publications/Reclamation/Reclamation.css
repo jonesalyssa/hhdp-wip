@@ -1,0 +1,56 @@
+/* ==========================================
+   RECLAMATION, REUSE & RESURRECTION
+   Hill & Haven Original Commentary
+   ========================================== */
+
+/*
+   Reuse the existing Cemetery article styles.
+   The Reclamation.jsx component uses the same
+   cemetery-* class names, so all layouts,
+   typography, colors, and mobile styling
+   carry over automatically.
+*/
+
+@import "../Cemetery/Cemetery.css";
+
+/* ==========================================
+   RECLAMATION-SPECIFIC CUSTOMIZATIONS
+   ========================================== */
+
+/* Cover image */
+
+.cemetery-page .cemetery-feature-image {
+  position: relative;
+  overflow: hidden;
+}
+
+.cemetery-page .cemetery-feature-image img {
+  display: block;
+  width: 100%;
+  object-fit: cover;
+  object-position: center 50%;
+}
+
+/* Longer article headline */
+
+.cemetery-page .cemetery-hero h1 {
+  text-wrap: balance;
+}
+
+/* Pull quote */
+
+.cemetery-page .cemetery-pullquote blockquote {
+  text-wrap: balance;
+}
+
+/* Mobile adjustments */
+
+@media (max-width: 768px) {
+  .cemetery-page .cemetery-feature-image img {
+    object-position: center;
+  }
+
+  .cemetery-page .cemetery-hero h1 {
+    overflow-wrap: break-word;
+  }
+}
