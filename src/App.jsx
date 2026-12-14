@@ -8,110 +8,187 @@ import {
   Route,
   Link,
   Outlet,
+  Navigate,
   useLocation,
 } from "react-router-dom";
 
 import "./App.css";
 
-import Packages from "./Packages/Packages";
-
-import Portfolio from "./Portfolio/Portfolio";
+import Engagements from "./Packages/Packages";
+import ContactFields from "./ContactFields";
+import { sendInquiry } from "./inquiry";
+// import SelectedWork from "./Portfolio/SelectedWork";
 
 import brandMark from "./assets/HHCircle.png";
 
-import contactPattern from "./assets/ContactPattern.png";
-
-import studioCows from "./assets/HHVertical2.png";
-
-import aboutPattern from "./assets/HHTopography.png";
-
-import creativeImg from "./assets/CreativeDirection.png";
-
-import contentImg from "./assets/Content.png";
-
-import commsImg from "./assets/Comms.png";
-
-import webImg from "./assets/Web.png";
-
-import videoImg from "./assets/Video.png";
-
-import printImg from "./assets/Print.png";
-
-import timberPic from "./assets/TimberPic.png";
-
-// ==========================================
-
-// SERVICES
-
-// ==========================================
-
+import creative from "./assets/CreativeDirection.png";
+import digital from "./assets/Content.png";
+import writing from "./assets/Comms.png";
+import video from "./assets/Video.png";
+import web from "./assets/Web.png";
+import print from "./assets/Print.png";
 const services = [
   {
-    number: "Creative Direction",
-
-    title: "We Dig Big Ideas",
-
-    text: "Campaign concepts, brand direction, and creative strategy that strike gold.",
-
-    image: creativeImg,
+    name: "Corporate identity",
+    src: creative,
+    slogan: "Modernize your brand",
+    description:
+      "When your company has outgrown its original identity, we update your logo, messaging and design standards so proposals, reports and site signage tell the same story.",
   },
-
   {
-    number: "Digital Content",
-
-    title: "Know The Current",
-
-    text: "Social graphics, digital ads, email campaigns, and content that reels your audience in.",
-
-    image: contentImg,
+    name: "Technical communications",
+    src: writing,
+    slogan: "Explain the project",
+    description:
+      "We work with your technical team to turn reports and field notes into project fact sheets, public meeting materials and stakeholder updates.",
   },
-
   {
-    number: "Written Communications",
-
-    title: "Words With Roots",
-
-    text: "Op-eds, press releases, articles, and policy messaging grounded in a real understanding of the issues.",
-
-    image: commsImg,
+    name: "Web development",
+    src: web,
+    slogan: "Show what you can do",
+    description:
+      "Give prospective buyers a way to evaluate your experience. We build websites with clear service descriptions, project profiles and a direct path to your team.",
   },
-
   {
-    number: "Video & Storytelling",
-
-    title: "Get The Reaction You're Looking For",
-
-    text: "Video production, interviews, reels, editing, and motion graphics with some serious creative energy.",
-
-    image: videoImg,
+    name: "Visual storytelling",
+    src: video,
+    slogan: "Take people on site",
+    description:
+      "We combine interviews, field footage and technical graphics to show how an operation works for people who may never visit it.",
   },
-
   {
-    number: "Web & Interactive",
-
-    title: "Web Pages That Land",
-
-    text: "Websites, landing pages, and interactive experiences built to make your message land.",
-
-    image: webImg,
+    name: "Business development",
+    src: print,
+    slogan: "Prepare for the next pitch",
+    description:
+      "We shape project experience and technical qualifications into capability statements, investor presentations and print materials for meetings and trade shows.",
   },
-
   {
-    number: "Print & Merchandise",
-
-    title: "Not Your Average Print",
-
-    text: "Direct mail, brochures, signage, and branded merchandise that stand out from the herd.",
-
-    image: printImg,
+    name: "Ongoing partnerships",
+    src: digital,
+    slogan: "Extend your team",
+    description:
+      "A monthly retainer gives your team regular writing, design and production support for company news, association publications and project milestones.",
   },
 ];
 
-// ==========================================
+const industries = [
+  {
+    title: "Mineral exploration & mining",
+    image: creative,
+    description: "A drilling update needs to tell investors what changed. We pair a map of the latest drill holes with a plain-language summary of what the results show and what your team plans to test next.",
+  },
+  {
+    title: "Engineering & field services",
+    image: web,
+    description: "When a buyer asks whether you’ve handled similar site conditions, a project profile can answer that question. We bring together field photos, equipment specifications and your engineers’ account of the work.",
+  },
+  {
+    title: "Energy & infrastructure",
+    image: video,
+    description: "Before a transmission project breaks ground, landowners want to know where crews will work and when. We turn route maps and construction schedules into meeting exhibits and project updates.",
+  },
+  {
+    title: "Environmental services & reclamation",
+    image: digital,
+    description: "A reclaimed site can take years to tell its story. We match repeat photography with monitoring data to show how vegetation, drainage and land use change over time.",
+  },
+  {
+    title: "Trade associations",
+    image: writing,
+    description: "When a proposed rule changes, members need to know how it could affect their operations. We develop member briefings, talking points and public fact sheets from your policy team’s analysis.",
+  },
+];
 
-// ARROW ICON
+function Industries() {
+  const [active, setActive] = useState(0);
+  const [expanded, setExpanded] = useState(true);
+  return (
+    <section id="industries" className="industry-section" aria-labelledby="industries-title">
+      <div className="industry-art">
+        <h2 id="industries-title">Industries we serve</h2>
+        <img src={industries[active].image} alt="" loading="lazy" />
+      </div>
+      <div className="industry-list">
+        {industries.map(({ title, description }, index) => (
+          <div key={title}>
+            <h3>
+              <button
+                type="button"
+                aria-expanded={expanded && index === active}
+                aria-controls={`industry-${index}`}
+                onClick={() => {
+                  setExpanded(index !== active || !expanded);
+                  setActive(index);
+                }}
+              >
+                {title}
+                <span aria-hidden="true">{expanded && index === active ? "−" : "+"}</span>
+              </button>
+            </h3>
+            <p id={`industry-${index}`} hidden={!expanded || index !== active}>{description}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
 
-// ==========================================
+const newsDate = new Intl.DateTimeFormat("en-US", {
+  dateStyle: "long",
+  timeZone: "UTC",
+});
+const latestNews = [
+  {
+    publication: "Hill & Haven",
+    date: "2026-10-30",
+    title: "Reclamation, Reuse, and the Resurrection of American Landscapes",
+    excerpt:
+      "From Appalachian folklore and abandoned mining communities to hydroelectric power and public recreation, a look at how landscapes can find new purpose.",
+    url: "/reclamation-reuse-resurrection",
+  },
+  {
+    publication: "Hill & Haven",
+    date: "2026-10-23",
+    title: "What the Dead Can Teach Us About Land Management",
+    excerpt:
+      "How America's historic cemeteries became unexpected spaces for conservation, biodiversity, and public land management.",
+    url: "/what-the-dead-can-teach-us",
+  },
+
+  {
+    publication: "RealClear Energy",
+
+    date: "2026-10-14",
+
+    title: "I'm an Environmentalist, and I Won't Abandon Coal",
+
+    excerpt:
+      "A perspective on responsible coal production, conservation, and the future of natural resource management.",
+
+    url: "https://www.realclearenergy.org/articles/2026/10/14/im_an_environmentalist_and_i_wont_abandon_coal_1211731.html",
+  },
+]
+  .sort((a, b) => b.date.localeCompare(a.date))
+  .slice(0, 3);
+
+const sections = [
+  ["services", "Services"],
+  ["engagements", "Build Your Engagement"],
+  ["industries", "Industries"],
+  // ["selected-work", "Selected Work"],
+  ["work", "In the News"],
+  ["about", "About"],
+  ["contact", "Contact"],
+];
+
+function SectionLinks() {
+  return sections.map(([id, title]) => (
+    <Link key={id} to={id === "engagements" ? "/engagements" : "/#" + id}>
+      {title}
+    </Link>
+  ));
+}
 
 function ArrowIcon() {
   return (
@@ -145,7 +222,15 @@ function SiteHeader() {
   const location = useLocation();
   React.useEffect(() => setMenuOpen(false), [location]);
   return (
-    <header className="site-header">
+    <header
+      className="site-header"
+      onKeyDown={(event) => {
+        if (menuOpen && event.key === "Escape") {
+          setMenuOpen(false);
+          event.currentTarget.querySelector(".menu-toggle").focus();
+        }
+      }}
+    >
       <Link
         className="brand"
         to="/"
@@ -157,6 +242,14 @@ function SiteHeader() {
         </span>
 
         <span className="brand-name">Hill & Haven</span>
+      </Link>
+
+      <Link
+        className="compact-engagement"
+        to="/engagements"
+        onClick={() => setMenuOpen(false)}
+      >
+        Build Your Engagement
       </Link>
 
       {/* HAMBURGER BUTTON */}
@@ -198,26 +291,12 @@ function SiteHeader() {
         id="primary-navigation"
         className={`nav-wrapper ${menuOpen ? "nav-open" : ""}`}
       >
-        <nav className="desktop-nav" aria-label="Primary navigation">
-          <Link to="/#services" onClick={() => setMenuOpen(false)}>
-            Services
-          </Link>
-
-          <Link to="/portfolio" onClick={() => setMenuOpen(false)}>
-            Portfolio
-          </Link>
-
-          <Link to="/#work" onClick={() => setMenuOpen(false)}>
-            In the News
-          </Link>
-
-          <Link to="/#about" onClick={() => setMenuOpen(false)}>
-            Studio
-          </Link>
-
-          <Link to="/#contact" onClick={() => setMenuOpen(false)}>
-            Contact
-          </Link>
+        <nav
+          className="desktop-nav"
+          aria-label="Primary navigation"
+          onClick={() => setMenuOpen(false)}
+        >
+          <SectionLinks />
         </nav>
 
         {/* SOCIAL LINKS */}
@@ -307,17 +386,10 @@ function SiteFooter() {
         <p>Operating as Hill & Haven</p>
       </div>
 
-      <div className="footer-links">
-        <Link to="/#services">Services</Link>
-
-        <Link to="/portfolio">Portfolio</Link>
-
-        <Link to="/#work">Work</Link>
-
-        <Link to="/#about">Studio</Link>
-
-        <Link to="/#contact">Contact</Link>
-      </div>
+      <nav className="footer-links" aria-label="Footer navigation">
+        <Link to="/">Home</Link>
+        <SectionLinks />
+      </nav>
     </footer>
   );
 }
@@ -328,14 +400,21 @@ function SiteLayout() {
     if (location.hash) {
       const id = location.hash.slice(1);
       const frame = requestAnimationFrame(() => {
-        document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+        const target = document.getElementById(id);
+        if (!target) return;
+        target.tabIndex = -1;
+        target.focus({ preventScroll: true });
+        target.scrollIntoView();
       });
       return () => cancelAnimationFrame(frame);
     }
     window.scrollTo(0, 0);
-  }, [location.pathname, location.hash]);
+  }, [location.key, location.pathname, location.hash]);
   return (
     <div className="site-shell">
+      <a className="skip" href="#main">
+        Skip to content
+      </a>
       <SiteHeader />
       <Outlet />
       <SiteFooter />
@@ -349,8 +428,18 @@ function App() {
       <Routes>
         <Route element={<SiteLayout />}>
           <Route path="/" element={<Home />} />
-          <Route path="/portfolio" element={<Portfolio />} />
-          <Route path="/packages" element={<Packages />} />
+          <Route
+            path="/portfolio"
+            element={<Navigate replace to="/" />}
+          />
+          <Route
+            path="/engagements"
+            element={<Engagements services={services} />}
+          />
+          <Route
+            path="/packages"
+            element={<Navigate replace to="/engagements" />}
+          />
           <Route path="/what-the-dead-can-teach-us" element={<Cemetery />} />
           <Route
             path="/reclamation-reuse-resurrection"
@@ -378,27 +467,9 @@ function Home() {
 
     const form = event.currentTarget;
 
-    const formData = new FormData(form);
-
-    formData.set("form-name", "hill-haven-contact");
-
     setFormStatus("sending");
-
     try {
-      const response = await fetch("/", {
-        method: "POST",
-
-        headers: {
-          "Content-Type": "application/x-www-form-urlencoded",
-        },
-
-        body: new URLSearchParams(formData).toString(),
-      });
-
-      if (!response.ok) {
-        throw new Error(`Submission failed: ${response.status}`);
-      }
-
+      await sendInquiry(new FormData(form));
       form.reset();
 
       setFormStatus("success");
@@ -410,464 +481,186 @@ function Home() {
   };
 
   return (
-    <>
-      {/* ====================================
-
-          HEADER
-
-      ==================================== */}
-
-      {/* ====================================
-
-          MAIN CONTENT
-
-      ==================================== */}
-
-      <main>
-        {/* HERO */}
-
-        <section className="hero" id="top">
-          <div className="hero-copy">
-            <p className="eyebrow"></p>
-
-            <h1>
-              The Creative Resource
-              <span>for Natural Resources.</span>
-            </h1>
+    <main className="home" id="main" tabIndex={-1}>
+      <section className="cover">
+        <h1>
+          The Creative Resource <em>for</em>
+          <br /> Natural Resource Industries.
+        </h1>
+        <div className="cover-copy">
+          <p>
+            Hill & Haven combines policy experience with writing, design and web
+            development to help mining, energy and engineering teams explain
+            their work to investors, buyers and communities.
+          </p>
+          <div className="cover-actions">
+            <Link className="work-link" to="/engagements">
+              Discuss Your Project <ArrowIcon />
+            </Link>
+            {/* <Link to="/#selected-work">Explore Our Work</Link> */}
           </div>
-        </section>
-
-        {/* DESCRIPTION */}
-
-        <section className="description">
-          <div className="description-text">
-            <p className="hero-intro">
-              Hill & Haven is a creative production studio for campaigns,
-              causes, organizations, and brands that need sharp ideas,
-              disciplined execution, and work that actually gets noticed.
-              Whether you're on Capitol Hill or working from your own haven, we
-              help turn big ideas into compelling creative that moves people.
-              <br />
-              <br />
-              With specialized experience in messaging for natural resources,
-              energy, conservation, and rural policy, we’re especially at home
-              helping organizations working at the intersection of people,
-              policy, and the land.
-            </p>
-
-            <br />
-
-            <div className="hero-actions">
-              <a className="primary-button" href="#contact">
-                Let's break ground
-                <ArrowIcon />
-              </a>
-            </div>
-          </div>
-        </section>
-
-        {/* STATEMENT */}
-
-        <section className="statement">
-          <div className="statement-text">
-            <p>
-              Natural resource management, conservation, and production are
-              complex issues. Your messaging shouldn't be an added challenge.
-              Work with a partner who understands the industries, policies, and
-              people behind your mission.
-            </p>
-          </div>
-
-          <div className="statement-image">
-            <img src={timberPic} alt="Timber and forestry" />
-          </div>
-        </section>
-
-        {/* ====================================
-
-            SERVICES
-
-        ==================================== */}
-
-        <section className="services-section" id="services">
-          <div className="section-heading">
-            <p className="eyebrow">Our Services</p>
-
-            <h2>A Deep Reserve of Creative Capabilities</h2>
-          </div>
-
-          <div className="services-grid">
-            {services.map((service) => (
-              <article
-                className="service-card"
-                key={service.number}
-                style={{
-                  "--service-image": `url("${service.image}")`,
-                }}
-              >
-                <div className="service-number">{service.number}</div>
-
-                <h3>{service.title}</h3>
-
-                <p>{service.text}</p>
-
-                <div className="service-line" />
-              </article>
-            ))}
-          </div>
-        </section>
-
-        {/* ====================================
-
-            ABOUT / STUDIO
-
-        ==================================== */}
-
-        <section className="about-section" id="about">
-          <div
-            className="studio-pattern"
-            style={{
-              backgroundImage: `url(${aboutPattern})`,
-            }}
-            aria-hidden="true"
-          />
-
-          <div className="studio-photo">
-            <img src={studioCows} alt="Cattle in a rural landscape" />
-          </div>
-
-          <div className="about-copy">
-            <p className="eyebrow">THE STUDIO</p>
-
-            <h2>
-              Good Work. No Bull.
-              <span>Not Our First Rodeo.</span>
-            </h2>
-
-            <p>
-              Hill & Haven is an independent creative studio specializing in
-              digital production, design, storytelling, and communications.
-            </p>
-
-            <p>
-              From Capitol Hill to the communities and industries shaping the
-              country, we help organizations communicate complex ideas with
-              clarity, creativity, and purpose.
-            </p>
-
-            <p>
-              Our approach is straightforward: thoughtful strategy, strong
-              creative, and hands-on execution. Every project gets the attention
-              it deserves, whether it's a single graphic or a complete digital
-              campaign.
-            </p>
-          </div>
-        </section>
-
-        {/* ====================================
-
-            IN THE NEWS
-
-        ==================================== */}
-
-        <section className="news-section" id="work">
-          <div className="news-header">
-            <div>
-              <p className="eyebrow">IN THE NEWS</p>
-
-              <h2>From the Field.</h2>
-            </div>
-
-            <p className="news-intro">
-              Perspectives on natural resources, energy, conservation, and the
-              policies shaping the land we depend on.
-            </p>
-          </div>
-
-          <div className="news-grid">
-            {[
-              {
-                category: "CONSERVATION",
-                publication: "Hill & Haven",
-                date: "October 30, 2026",
-                title:
-                  "Reclamation, Reuse, and the Resurrection of American Landscapes",
-                excerpt:
-                  "From Appalachian folklore and abandoned mining communities to hydroelectric power and public recreation, a look at how landscapes can find new purpose.",
-                url: "/reclamation-reuse-resurrection",
-              },
-              {
-                category: "LAND MANAGEMENT & CONSERVATION",
-                publication: "Hill & Haven",
-                date: "October 23, 2026",
-                title: "What the Dead Can Teach Us About Land Management",
-                excerpt:
-                  "How America's historic cemeteries became unexpected spaces for conservation, biodiversity, and public land management.",
-                url: "/what-the-dead-can-teach-us",
-              },
-
-              {
-                category: "ENERGY & ENVIRONMENT",
-
-                publication: "RealClear Energy",
-
-                date: "October 14, 2026",
-
-                title: "I'm an Environmentalist, and I Won't Abandon Coal",
-
-                excerpt:
-                  "A perspective on responsible coal production, conservation, and the future of natural resource management.",
-
-                url: "https://www.realclearenergy.org/articles/2026/10/14/im_an_environmentalist_and_i_wont_abandon_coal_1211731.html",
-              },
-            ].map((article, index) => (
-              <article className="news-card" key={index}>
-                <div className="news-card-top">
-                  <span className="news-category">{article.category}</span>
-
-                  <span className="news-date">{article.date}</span>
-                </div>
-
-                <div className="news-card-content">
-                  <p className="news-publication">{article.publication}</p>
-
-                  <h3>{article.title}</h3>
-
-                  <p className="news-excerpt">{article.excerpt}</p>
-                </div>
-
-                {article.url && (
-                  <a
-                    className="news-link"
-                    href={article.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    READ ARTICLE
-                    <ArrowIcon />
-                  </a>
-                )}
-              </article>
-            ))}
-          </div>
-        </section>
-
-        {/* ====================================
-
-            PROCESS
-
-        ==================================== */}
-
-        {/*  <section className="process-section">
-
-          <div className="section-heading">
-
-            <p className="eyebrow">HOW WE WORK</p>
-
-            <h2>From First Cut To Final Finish.</h2>
-
-          </div>
-
-          <div className="process-grid">
-
-            <div className="process-item">
-
-              <span>01</span>
-
-              <h3>Survey The Land.</h3>
-
-              <p>
-
-                We start with the audience, objective, constraints, and what the
-
-                work actually needs to accomplish.
-
-              </p>
-
-            </div>
-
-            <div className="process-item">
-
-              <span>02</span>
-
-              <h3>Strike Gold.</h3>
-
-              <p>
-
-                We turn the strategy into a strong visual and verbal direction
-
-                before overproducing the wrong thing.
-
-              </p>
-
-            </div>
-
-            <div className="process-item">
-
-              <span>03</span>
-
-              <h3>Get Our Hands Dirty.</h3>
-
-              <p>
-
-                Design, production, editing, development, revisions, delivery.
-
-                Fast when it needs to be. Detailed when it matters.
-
-              </p>
-
-            </div>
-
-          </div>
-
-        </section> */}
-
-        {/* ====================================
-
-            CONTACT
-
-        ==================================== */}
-
-        <section className="contact-section" id="contact">
-          <div className="contact-inner">
-            <div className="contact-heading">
-              <p className="eyebrow light">LET'S BREAK GROUND</p>
-
-              <h2>
-                Have a project
-                <span>in mind?</span>
-              </h2>
-
-              <p className="contact-description">
-                Tell us a little about what you're working on. We'd love to hear
-                from you.
-              </p>
-            </div>
-
-            {/* NETLIFY FORM */}
-
-            <form
-              className="contact-form"
-              name="hill-haven-contact"
-              method="POST"
-              data-netlify="true"
-              onSubmit={handleContactSubmit}
+        </div>
+      </section>
+
+      <section className="services-section" id="services">
+        <div className="section-heading">
+          <p className="eyebrow">Our Services</p>
+
+          <h2>Communications for technical teams</h2>
+        </div>
+
+        <div className="services-grid">
+          {services.map((service) => (
+            <article
+              className="service-card"
+              key={service.name}
+              style={{
+                "--service-image": `url("${service.src}")`,
+              }}
             >
-              <input
-                type="hidden"
-                name="form-name"
-                value="hill-haven-contact"
-              />
+              <div className="service-number">{service.name}</div>
 
-              {/* NAME AND ORGANIZATION */}
+              <h3>{service.slogan}</h3>
 
-              <div className="form-row">
-                <div className="form-field">
-                  <label htmlFor="contact-name">Name *</label>
+              <p>{service.description}</p>
 
-                  <input
-                    id="contact-name"
-                    type="text"
-                    name="name"
-                    placeholder="Your name"
-                    autoComplete="name"
-                    required
-                  />
-                </div>
+              <div className="service-line" />
+            </article>
+          ))}
+        </div>
+        <Link className="work-link engagement-link" to="/engagements">
+          Explore ways to work together <ArrowIcon />
+        </Link>
+      </section>
 
-                <div className="form-field">
-                  <label htmlFor="contact-organization">Organization</label>
+      <Industries />
 
-                  <input
-                    id="contact-organization"
-                    type="text"
-                    name="organization"
-                    placeholder="Your organization"
-                    autoComplete="organization"
-                  />
-                </div>
+      {/* <SelectedWork ArrowIcon={ArrowIcon} /> */}
+
+      <section className="news-section" id="work">
+        <h2>In the News</h2>
+        <div className="news-grid">
+          {latestNews.map((article) => (
+            <a className="story" key={article.url} href={article.url}>
+              <span>
+                {article.publication}
+                <time dateTime={article.date}>
+                  {newsDate.format(new Date(article.date))}
+                </time>
+              </span>
+              <div>
+                <h3>{article.title}</h3>
+                <p>{article.excerpt}</p>
               </div>
+            </a>
+          ))}
+        </div>
+      </section>
 
-              {/* EMAIL */}
+      <section id="about" className="founder">
+        <div>
+          <h2>
+            Good work.
+            <br />
+            No bull.
+          </h2>
+          <p>
+            Hill & Haven helps natural resource companies explain their work to
+            the people who have a stake in it.
+          </p>
+        </div>
+        <div>
+          <h3>One project. Different questions.</h3>
+          <p>
+            When a mine expands, investors want to know what the next phase
+            will cost. Neighbors want to know which roads the trucks will use.
+          </p>
+          <p>
+            We work with your technical team to get those details right. Then we
+            put them where they’ll be useful, whether that’s a cost breakdown
+            in an investor presentation or a route map for a community meeting.
+          </p>
+          <Link className="work-link" to="/#contact">
+            Discuss your project <ArrowIcon />
+          </Link>
+        </div>
+      </section>
 
-              <div className="form-field">
-                <label htmlFor="contact-email">Email Address *</label>
-
-                <input
-                  id="contact-email"
-                  type="email"
-                  name="email"
-                  placeholder="you@example.com"
-                  autoComplete="email"
-                  required
-                />
-              </div>
-
-              {/* MESSAGE */}
-
-              <div className="form-field">
-                <label htmlFor="contact-message">Your Message *</label>
-
-                <textarea
-                  id="contact-message"
-                  name="message"
-                  rows="6"
-                  placeholder="Type your message..."
-                  required
-                />
-              </div>
-
-              {/* SUBMIT */}
-
-              <button
-                className="contact-submit"
-                type="submit"
-                disabled={formStatus === "sending"}
-              >
-                {formStatus === "sending" ? "Sending..." : "Send Message"}
-
-                <ArrowIcon />
-              </button>
-
-              {/* SUCCESS */}
-
-              {formStatus === "success" && (
-                <p className="form-feedback" role="status">
-                  Thank you! Your message has been sent.
-                </p>
-              )}
-
-              {/* ERROR */}
-
-              {formStatus === "error" && (
-                <p className="form-feedback" role="alert">
-                  Something went wrong. Please try again.
-                </p>
-              )}
-            </form>
+      <section className="contact-section" id="contact">
+        <div className="contact-inner">
+          <div className="contact-heading">
+            <h2>Discuss your project</h2>
+            <p>
+              Tell Alyssa what you’re working on, who you need to reach and any
+              deadlines. We can discuss a single project or ongoing support.
+            </p>
+            <Link className="work-link" to="/engagements">
+              Build Your Engagement <ArrowIcon />
+            </Link>
+            <a href="mailto:alyssa@hillhavendigital.com">
+              alyssa@hillhavendigital.com
+            </a>
           </div>
+          {/* NETLIFY FORM */}
 
-          <div
-            className="contact-pattern"
-            style={{
-              backgroundImage: `url(${contactPattern})`,
-            }}
-            aria-hidden="true"
-          />
-        </section>
-      </main>
+          <form
+            className="contact-form"
+            name="hill-haven-contact"
+            method="POST"
+            data-netlify="true"
+            onSubmit={handleContactSubmit}
+          >
+            <input type="hidden" name="form-name" value="hill-haven-contact" />
 
-      {/* ====================================
+            <p className="required-note">* Required fields</p>
 
-          FOOTER
+            <ContactFields />
 
-      ==================================== */}
-    </>
+            {/* MESSAGE */}
+
+            <div className="form-field">
+              <label htmlFor="contact-message">Project description *</label>
+
+              <textarea
+                id="contact-message"
+                name="message"
+                rows="6"
+                placeholder="What would you like help with?"
+                required
+              />
+            </div>
+
+            {/* SUBMIT */}
+
+            <button
+              className="contact-submit"
+              type="submit"
+              disabled={formStatus === "sending"}
+            >
+              {formStatus === "sending" ? "Sending..." : "Send Message"}
+
+              <ArrowIcon />
+            </button>
+
+            {/* SUCCESS */}
+
+            {formStatus === "success" && (
+              <p className="form-feedback" role="status">
+                Thank you. The site accepted your inquiry.
+              </p>
+            )}
+
+            {/* ERROR */}
+
+            {formStatus === "error" && (
+              <p className="form-feedback" role="alert">
+                We couldn’t confirm submission. Please try again or email Alyssa
+                directly.
+              </p>
+            )}
+          </form>
+        </div>
+      </section>
+    </main>
   );
 }
-
-// ==========================================
-
-// APP ROUTER
-
-// ==========================================

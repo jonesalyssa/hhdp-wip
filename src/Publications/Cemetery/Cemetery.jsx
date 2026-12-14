@@ -1,10 +1,10 @@
 import React from "react";
-import CemeteryCover from "./CemeteryCover.jpeg";
+import CemeteryCover from "../../assets/previews/Cemetery.jpg";
 import "./Cemetery.css";
 
 const Cemetery = () => {
   return (
-    <main className="cemetery-page">
+    <main className="cemetery-page" id="main" tabIndex={-1}>
       <section className="cemetery-hero">
         <div className="cemetery-hero-inner">
           <div className="cemetery-kicker">

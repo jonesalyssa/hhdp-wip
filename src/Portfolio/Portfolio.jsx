@@ -5,7 +5,11 @@ import "./Portfolio.css";
 // IMPORT PORTFOLIO IMAGES
 // --------------------------------------
 
-const imageModules = import.meta.glob("/src/assets/**/*.{png,jpg,jpeg,webp}", {
+const imageModules = import.meta.glob([
+  "/src/assets/**/*.{png,jpg,jpeg,webp}",
+  "!/src/assets/Social Media Graphics/{16,17,18,19}.jpg",
+  "!/src/assets/Social Media Graphics/{20,21}.jpeg",
+], {
   eager: true,
   query: "?url",
   import: "default",

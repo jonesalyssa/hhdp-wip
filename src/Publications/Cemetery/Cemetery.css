@@ -1,8 +1,7 @@
 /* =========================================
    HILL & HAVEN
    CEMETERY — ORIGINAL PUBLICATION
-   Matches existing retro editorial branding
-========================================= */
+ ========================================= */
 
 .cemetery-page {
   background: var(--cream);
@@ -24,8 +23,9 @@
 
 .cemetery-hero {
   position: relative;
-  padding: clamp(145px, 14vw, 210px) var(--page-padding) 28px;
-  background: var(--cream);
+  padding: clamp(56px, 6vw, 105px) var(--page-padding);
+  background: var(--orange);
+  color: var(--white);
 }
 
 .cemetery-hero-inner {
@@ -39,7 +39,7 @@
   gap: 15px;
   margin-bottom: 45px;
 
-  color: var(--orange);
+  color: var(--white);
   font-family: var(--font-body);
   font-size: 11px;
   font-weight: 800;
@@ -50,7 +50,7 @@
 .cemetery-kicker-line {
   width: 42px;
   height: 2px;
-  background: var(--orange);
+  background: var(--white);
   flex-shrink: 0;
 }
 
@@ -58,7 +58,7 @@
   max-width: 1280px;
   margin: 0 0 42px;
 
-  color: var(--ink);
+  color: inherit;
   font-family: var(--font-display);
   font-size: clamp(54px, 7.6vw, 112px);
   font-weight: 700;
@@ -71,7 +71,7 @@
   max-width: 790px;
   margin: 0 0 45px;
 
-  color: var(--muted);
+  color: inherit;
   font-family: var(--font-body);
   font-size: clamp(19px, 2vw, 25px);
   font-weight: 400;
@@ -84,7 +84,7 @@
   align-items: center;
   gap: 17px;
 
-  color: var(--ink);
+  color: inherit;
   font-family: var(--font-body);
   font-size: 11px;
   font-weight: 800;
@@ -93,7 +93,7 @@
 }
 
 .cemetery-byline-divider {
-  color: var(--orange);
+  color: var(--white);
 }
 
 .cemetery-hero-bottom {
@@ -453,9 +453,7 @@
 ========================================= */
 
 @media (max-width: 900px) {
-  .cemetery-hero {
-    padding-top: 150px;
-  }
+
 
   .cemetery-hero h1 {
     font-size: clamp(55px, 8.5vw, 82px);
@@ -473,7 +471,7 @@
 
 @media (max-width: 650px) {
   .cemetery-hero {
-    padding: 125px var(--page-padding) 22px;
+    padding: 42px var(--page-padding);
   }
 
   .cemetery-kicker {
