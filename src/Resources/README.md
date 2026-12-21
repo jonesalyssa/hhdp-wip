@@ -17,7 +17,8 @@ This ignored file is only for local Vite testing. Keep production links in Netli
 ## Configuration
 
 - Use the repository root (HHDPWeb) as the Netlify base directory and dist as the publish directory.
-  netlify.toml includes the private images in the free-resource function.
+  npm run build packages catalogued private WebPs into the generated Netlify
+  function outside dist. Keep netlify/library/generated out of Git.
 - Set RESOURCE_PASSWORD in the function runtime to a long random shared
   password. It stays valid until changed. A signed HttpOnly cookie maintains
   access for 24 hours. Rotation invalidates outstanding cookies.

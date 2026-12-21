@@ -27,3 +27,5 @@ dist-ssr
 .env
 
 /netlify/library/links.local.json
+
+/netlify/library/generated/

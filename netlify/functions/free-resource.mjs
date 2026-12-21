@@ -56,7 +56,10 @@ export default async function freeResource(request, context) {
     const page = item?.previews.find(entry => entry.file === params.get("file"));
     if (!page || featured.includes(item)) return deny(404);
     try {
-      const data = await readFile(`netlify/library/${item.slug}/${page.file}`);
+      const key = item.slug + "/" + page.file;
+      const data = context?.readPreview
+        ? await context.readPreview(key)
+        : await readFile(new URL("../library/" + key, import.meta.url));
       headers.set("Content-Type", "image/webp");
       return new Response(data, { headers });
     } catch {

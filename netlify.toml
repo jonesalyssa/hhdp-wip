@@ -1,2 +1,7 @@
-[functions."free-resource"]
-  included_files = ["netlify/library/*/*.webp"]
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[functions]
+  directory = "netlify/library/generated"
+  node_bundler = "esbuild"
