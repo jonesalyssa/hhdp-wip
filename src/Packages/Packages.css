@@ -43,6 +43,13 @@
   font-size: 16px;
 }
 .engage-progress li { padding-bottom: 12px; }
+.engage-progress button {
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  color: var(--maroon);
+}
+.engage-progress button:hover { color: var(--orange-dark); }
 .engage-progress [aria-current] { color: var(--orange-dark); font-weight: 700; border-bottom: 3px solid; }
 .engagements h2 { font-size: clamp(35px, 3.9vw, 68px); margin-bottom: 32px; }
 .engagements h2:focus { outline: none; scroll-margin-top: 82px; }
@@ -54,7 +61,7 @@
 .engage-option {
   position: relative;
   display: grid;
-  grid-row: span 4;
+  grid-row: span 5;
   grid-template-rows: subgrid;
   gap: 16px;
   padding: 32px clamp(18px,2vw,38px);
@@ -68,6 +75,7 @@
   line-height: 1.1;
   overflow-wrap: anywhere;
 }
+.engage-option b { color: var(--maroon); font-size: .95em; }
 .engage-option span:first-of-type { font-weight: 600; }
 .engage-option span:last-child { color: var(--orange-dark); border-top: 1px solid var(--line); padding-top: 16px; }
 .engagements :is(input[type=radio],input[type=checkbox]) {

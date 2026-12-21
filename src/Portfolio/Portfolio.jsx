@@ -166,8 +166,6 @@ export default function Portfolio() {
 
       <section className="portfolio-hero">
         <div className="portfolio-hero-inner">
-          <p className="portfolio-eyebrow">ALYSSA JONES / CREATIVE PORTFOLIO</p>
-
           <h1>
             Proof is in
             <br />
@@ -262,12 +260,6 @@ export default function Portfolio() {
                 {/* OVERLAY - NO FILENAMES */}
 
                 <div className="portfolio-tile-overlay">
-                  <div>
-                    <span className="portfolio-tile-category">
-                      {titles[project.category]}
-                    </span>
-                  </div>
-
                   <span className="portfolio-tile-arrow">
                     {project.type === "video" ? "▶" : "↗"}
                   </span>
@@ -296,8 +288,6 @@ export default function Portfolio() {
 
       <section className="portfolio-disclaimer">
         <div className="portfolio-disclaimer-inner">
-          <p className="portfolio-disclaimer-label">ABOUT THIS COLLECTION</p>
-
           <p className="portfolio-disclaimer-text">
             This is a personal portfolio showcasing work I've created throughout
             my professional career and independent creative pursuits. Projects

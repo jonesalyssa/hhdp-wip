@@ -48,16 +48,6 @@
    HERO TYPOGRAPHY
 ========================================= */
 
-.portfolio-eyebrow {
-  margin: 0 0 26px;
-  color: var(--orange);
-  font-family: var(--font-body);
-  font-size: clamp(12px, 1.2vw, 17px);
-  font-weight: 800;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-}
-
 .portfolio-hero h1 {
   margin: 0;
   max-width: 1100px;
@@ -208,7 +198,7 @@
   inset: 0;
   display: flex;
   align-items: end;
-  justify-content: space-between;
+  justify-content: flex-end;
   gap: 10px;
   padding: 22px;
   background: linear-gradient(
@@ -224,16 +214,6 @@
 .portfolio-tile:hover .portfolio-tile-overlay,
 .portfolio-tile:focus-visible .portfolio-tile-overlay {
   opacity: 1;
-}
-
-.portfolio-tile-category {
-  display: block;
-  margin-bottom: 9px;
-  color: var(--pale-orange);
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
 }
 
 .portfolio-tile-arrow {
@@ -316,10 +296,6 @@
   text-align: left;
 }
 
-.portfolio-cta .portfolio-eyebrow {
-  color: var(--pale-orange);
-}
-
 .portfolio-cta h2 {
   margin: 0 0 30px;
   font-family: var(--font-display);
@@ -333,7 +309,7 @@
   font-style: normal;
 }
 
-.portfolio-cta-inner > p:not(.portfolio-eyebrow) {
+.portfolio-cta-inner > p {
   max-width: 530px;
   margin: 0 0 35px;
   color: #d3cec5;
@@ -377,16 +353,6 @@
   padding: 45px var(--page-padding) 55px;
   background: var(--cream-dark);
   border-top: 1px solid var(--line);
-}
-
-.portfolio-disclaimer-label {
-  margin: 0 0 14px;
-  color: var(--orange);
-  font-family: var(--font-body);
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
 }
 
 .portfolio-disclaimer-text {
@@ -537,11 +503,6 @@
     padding: 10px;
   }
 
-  .portfolio-tile-category {
-    font-size: 9px;
-    margin-bottom: 0;
-  }
-
   .portfolio-tile-arrow {
     display: none;
   }
@@ -550,10 +511,6 @@
 
   .portfolio-disclaimer {
     padding: 35px var(--page-padding) 45px;
-  }
-
-  .portfolio-disclaimer-label {
-    font-size: 10px;
   }
 
   .portfolio-disclaimer-text {

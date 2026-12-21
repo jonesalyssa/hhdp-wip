@@ -7,11 +7,6 @@ const Cemetery = () => {
     <main className="cemetery-page" id="main" tabIndex={-1}>
       <section className="cemetery-hero">
         <div className="cemetery-hero-inner">
-          <div className="cemetery-kicker">
-            <span className="cemetery-kicker-line" />
-            ORIGINAL COMMENTARY / LAND MANAGEMENT
-          </div>
-
           <h1>What the Dead Can Teach Us About Land Management</h1>
 
           <p className="cemetery-deck">
@@ -21,9 +16,9 @@ const Cemetery = () => {
           </p>
 
           <div className="cemetery-byline">
-            <span>BY ALYSSA JONES</span>
+            <span>By Alyssa Jones</span>
             <span className="cemetery-byline-divider">/</span>
-            <span>OCTOBER 2026</span>
+            <span>October 2026</span>
           </div>
         </div>
       </section>
@@ -36,12 +31,6 @@ const Cemetery = () => {
       </div>
 
       <article className="cemetery-article">
-        <div className="cemetery-article-meta">
-          <span>THE ESSAY</span>
-          <span className="cemetery-meta-rule" />
-          <span>LAND MANAGEMENT & CONSERVATION</span>
-        </div>
-
         <div className="cemetery-prose">
           <p className="cemetery-lead">
             Americans spend a considerable amount of time in October telling
@@ -250,10 +239,6 @@ const Cemetery = () => {
 
       {/* <section className="cemetery-author">
         <div className="cemetery-author-inner">
-          <div className="cemetery-author-label">
-            <span>ABOUT THE AUTHOR</span>
-            <span className="cemetery-author-line" />
-          </div>
           <div className="cemetery-author-content">
             <h2>
               Alyssa Jones<span>.</span>
@@ -272,7 +257,6 @@ const Cemetery = () => {
 
       {/* <section className="cemetery-end">
         <div className="cemetery-end-inner">
-          <span>HILL & HAVEN / ORIGINAL COMMENTARY</span>
           <h2>
             Ideas worth exploring.
             <br />

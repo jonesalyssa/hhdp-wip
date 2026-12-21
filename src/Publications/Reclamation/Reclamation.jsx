@@ -7,11 +7,6 @@ const Reclamation = () => {
     <main className="cemetery-page" id="main" tabIndex={-1}>
       <section className="cemetery-hero">
         <div className="cemetery-hero-inner">
-          <div className="cemetery-kicker">
-            <span className="cemetery-kicker-line" />
-            ORIGINAL COMMENTARY / LAND RECLAMATION
-          </div>
-
           <h1>
             Reclamation, Reuse, and the Resurrection of American Landscapes
           </h1>
@@ -23,9 +18,9 @@ const Reclamation = () => {
           </p>
 
           <div className="cemetery-byline">
-            <span>BY ALYSSA JONES</span>
+            <span>By Alyssa Jones</span>
             <span className="cemetery-byline-divider">/</span>
-            <span>OCTOBER 30, 2026</span>
+            <span>October 30, 2026</span>
           </div>
         </div>
       </section>
@@ -38,12 +33,6 @@ const Reclamation = () => {
       </div>
 
       <article className="cemetery-article">
-        <div className="cemetery-article-meta">
-          <span>THE ESSAY</span>
-          <span className="cemetery-meta-rule" />
-          <span>LAND RECLAMATION & CONSERVATION</span>
-        </div>
-
         <div className="cemetery-prose">
           <p className="cemetery-lead">
             Growing up in Ridgeway, Virginia, I was warned about what lurks

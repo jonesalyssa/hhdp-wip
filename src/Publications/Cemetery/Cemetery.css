@@ -33,27 +33,6 @@
   margin: 0 auto;
 }
 
-.cemetery-kicker {
-  display: flex;
-  align-items: center;
-  gap: 15px;
-  margin-bottom: 45px;
-
-  color: var(--white);
-  font-family: var(--font-body);
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-}
-
-.cemetery-kicker-line {
-  width: 42px;
-  height: 2px;
-  background: var(--white);
-  flex-shrink: 0;
-}
-
 .cemetery-hero h1 {
   max-width: 1280px;
   margin: 0 0 42px;
@@ -88,8 +67,6 @@
   font-family: var(--font-body);
   font-size: 11px;
   font-weight: 800;
-  letter-spacing: 0.11em;
-  text-transform: uppercase;
 }
 
 .cemetery-byline-divider {
@@ -168,28 +145,6 @@
 
 .cemetery-article {
   padding: clamp(75px, 9vw, 135px) var(--page-padding);
-}
-
-.cemetery-article-meta {
-  display: flex;
-  align-items: center;
-  gap: 20px;
-
-  max-width: 790px;
-  margin: 0 auto 55px;
-
-  color: var(--orange);
-  font-family: var(--font-body);
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 0.13em;
-  text-transform: uppercase;
-}
-
-.cemetery-meta-rule {
-  flex: 1;
-  height: 1px;
-  background: var(--line);
 }
 
 .cemetery-prose {
@@ -307,27 +262,6 @@
   margin: 0 auto;
 }
 
-.cemetery-author-label {
-  display: flex;
-  align-items: flex-start;
-  gap: 15px;
-  padding-top: 15px;
-
-  color: var(--orange);
-  font-family: var(--font-body);
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
-
-.cemetery-author-line {
-  width: 35px;
-  height: 2px;
-  margin-top: 6px;
-  background: var(--orange);
-}
-
 .cemetery-author-content h2 {
   margin: 0 0 30px;
 
@@ -390,15 +324,6 @@
 .cemetery-end-inner {
   max-width: 1250px;
   margin: 0 auto;
-}
-
-.cemetery-end-inner > span {
-  color: var(--pale-orange);
-  font-family: var(--font-body);
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
 }
 
 .cemetery-end h2 {
@@ -474,16 +399,6 @@
     padding: 42px var(--page-padding);
   }
 
-  .cemetery-kicker {
-    font-size: 9px;
-    line-height: 1.6;
-    margin-bottom: 30px;
-  }
-
-  .cemetery-kicker-line {
-    width: 25px;
-  }
-
   .cemetery-hero h1 {
     font-size: clamp(43px, 10vw, 62px);
     line-height: 1.07;
@@ -517,13 +432,6 @@
 
   .cemetery-article {
     padding: 65px var(--page-padding) 80px;
-  }
-
-  .cemetery-article-meta {
-    gap: 10px;
-    margin-bottom: 38px;
-    font-size: 9px;
-    line-height: 1.5;
   }
 
   .cemetery-prose p {
@@ -581,9 +489,6 @@
     display: none;
   }
 
-  .cemetery-article-meta span:last-child {
-    font-size: 8px;
-  }
 }
 
 /* =========================================

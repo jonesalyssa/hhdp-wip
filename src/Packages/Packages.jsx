@@ -22,21 +22,27 @@ function ArrowIcon() {
 const engagements = [
   {
     name: "Focused Projects",
-    audience: "For teams with a specific milestone, deadline or communications gap.",
-    value: "Give investors a clear project update, launch a new website or equip your sales team for an industry conference.",
-    model: "We agree on a defined scope, review milestones and handoff date before work begins.",
+    audience: "You have a specific milestone and need a team to see it through.",
+    value: "Give investors, buyers or community members the information they need before a key decision.",
+    capabilities: "Investor presentations, project websites, public meeting exhibits and technical fact sheets.",
+    model: "We define the scope, review dates and final handoff together for one project.",
+    question: "What needs to be ready, who will use it and when?",
   },
   {
     name: "Creative Partnerships",
-    audience: "For teams that set their own strategy and need reliable creative production capacity.",
-    value: "Keep reports, field videos, sales materials and digital campaigns consistent as requests come in across departments.",
-    model: "A recurring retainer reserves creative time. Together we prioritize a shared production calendar each month.",
+    audience: "Your team sets the strategy and needs steady creative support.",
+    value: "Keep recurring communications on schedule and consistent across departments, even when requests overlap.",
+    capabilities: "Corporate reports, field video, digital campaigns, sales presentations and print materials.",
+    model: "A monthly retainer reserves production time. We set priorities together on a shared calendar.",
+    question: "What does your team produce regularly, and where do you need extra capacity?",
   },
   {
-    name: "Strategic Communications Partnerships",
-    audience: "For leaders who need help deciding what to communicate, when and to whom.",
-    value: "Connect technical milestones to stakeholder priorities through message planning, executive briefings and community updates.",
-    model: "An ongoing advisory and production retainer combines planning sessions, execution and regular reviews with leadership.",
+    name: "Leadership Partnerships",
+    audience: "Your leadership team needs guidance on what to communicate, when and to whom.",
+    value: "Give leadership and field teams a shared message as projects move through permitting, construction or operations.",
+    capabilities: "Stakeholder planning, executive briefings, policy communications and community updates.",
+    model: "An ongoing retainer combines strategic advice and production, with regular reviews alongside leadership.",
+    question: "Which decision or project milestone is coming up, and whose support matters most?",
   },
 ];
 
@@ -78,6 +84,7 @@ export default function Engagements({ services }) {
   const heading = useRef(null);
   const alert = useRef(null);
   const pending = status === "sending";
+  const engagement = engagements.find(item => item.name === type);
   const plannedBudget = basis && basis !== undecided;
   const summary = {
     engagement: type,
@@ -152,7 +159,12 @@ export default function Engagements({ services }) {
             <input type="hidden" name="form-name" value="hill-haven-contact" />
             <ol className="engage-progress" aria-label="Inquiry progress">
               {steps.map((title, index) => (
-                <li key={title} aria-current={index === step ? "step" : undefined}>{index + 1}. {title}</li>
+                <li key={title} aria-current={index === step ? "step" : undefined}>
+                  {index < step ? (
+                    <button type="button" disabled={pending} onClick={() => goTo(index)}
+                      aria-label={`Edit ${title.toLowerCase()}`}>{index + 1}. {title}</button>
+                  ) : `${index + 1}. ${title}`}
+                </li>
               ))}
             </ol>
             <h2 ref={heading} tabIndex={-1}>
@@ -168,6 +180,7 @@ export default function Engagements({ services }) {
                     <strong>{item.name}</strong>
                     <span>{item.audience}</span>
                     <span>{item.value}</span>
+                    <span><b>Typical work</b><br />{item.capabilities}</span>
                     <span>{item.model}</span>
                   </label>
                 ))}
@@ -210,8 +223,9 @@ export default function Engagements({ services }) {
                     <input required value={budget} onChange={event => setBudget(event.target.value)} maxLength={100} />
                   </label>
                 )}
-                <label className="form-field">Additional context (optional)
-                  <textarea name="message" rows={3} value={notes} onChange={event => setNotes(event.target.value)} placeholder="Who do you need to reach? Is there an important date or decision coming up?" />
+                <label className="form-field">
+                  {engagement?.question || "What would you like us to help you figure out?"} (optional)
+                  <textarea name="message" rows={3} value={notes} onChange={event => setNotes(event.target.value)} placeholder="Share any background that would help us prepare for our call." />
                 </label>
               </div>
             </fieldset>
@@ -225,6 +239,7 @@ export default function Engagements({ services }) {
                   {notes.trim() && <><dt>Additional context</dt><dd>{notes}</dd></>}
                 </dl>
                 <div className="engage-fields">
+                  <p>Review your priorities before sending. We’ll use these details to prepare for a preliminary call. You’ll decide whether to proceed after reviewing our proposal.</p>
                   <p>* Required fields</p>
                   <fieldset disabled={step !== 2 || pending}><ContactFields /></fieldset>
                 </div>

@@ -1,0 +1,2 @@
+[functions."free-resource"]
+  included_files = ["netlify/library/*/*.webp"]

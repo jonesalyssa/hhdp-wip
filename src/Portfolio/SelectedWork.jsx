@@ -57,7 +57,6 @@ export default function SelectedWork({ ArrowIcon }) {
   const [current, setCurrent] = useState(0);
   const project = projects[current];
   const move = direction => setCurrent(i => (i + direction + projects.length) % projects.length);
-  const designation = project.concept ? "Concept project" : project.client || "Alyssa Jones’ portfolio";
 
   return (
     <section className="studio" id="selected-work" aria-labelledby="work-heading">
@@ -82,7 +81,6 @@ export default function SelectedWork({ ArrowIcon }) {
         <h2 id="work-heading">Selected work</h2>
         <div aria-live="polite" aria-atomic="true">
           <span className="sr-only">{project.media.alt}</span>
-          <p>{project.industry} · {designation}</p>
           <h3>{project.title}</h3>
           <p>{project.challenge}</p>
           <p>{project.approach}</p>

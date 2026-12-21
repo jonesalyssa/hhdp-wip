@@ -473,28 +473,6 @@ button:focus-visible {
 
 ========================================= */
 
-.eyebrow {
-  margin: 0 0 25px;
-
-  color: var(--orange);
-
-  font-family: var(--font-body);
-
-  font-size: 20px;
-
-  font-weight: 800;
-
-  line-height: 1.6;
-
-  letter-spacing: 0.15em;
-
-  text-transform: uppercase;
-}
-
-.eyebrow.light {
-  color: #f1d5bd;
-}
-
 .section-heading {
   max-width: 1200px;
 
@@ -585,10 +563,6 @@ button:focus-visible {
   position: relative;
 
   isolation: isolate;
-}
-
-.hero .eyebrow {
-  animation: fadeRise 850ms 100ms var(--ease) both;
 }
 
 .hero h1 {
@@ -996,24 +970,6 @@ button:focus-visible {
   border-bottom: 0;
 }
 
-/* SERVICE LABEL */
-
-.service-number {
-  position: relative;
-  z-index: 1;
-
-  display: block;
-  min-height: 16px;
-  margin-bottom: 12px;
-
-  color: var(--orange);
-  font-family: var(--font-body);
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 0.13em;
-  text-transform: uppercase;
-}
-
 /* SERVICE TITLE */
 
 .service-card h3 {
@@ -1335,7 +1291,6 @@ button:focus-visible {
 
 /* STUDIO TEXT â€” RIGHT SIDE */
 
-/* EYEBROW */
 
 /* HEADLINE */
 
@@ -1784,14 +1739,6 @@ button:focus-visible {
 
   .hero-copy {
     padding: 85px var(--page-padding) 90px;
-  }
-
-  .hero .eyebrow {
-    max-width: 310px;
-
-    font-size: 10px;
-
-    line-height: 1.8;
   }
 
   .hero h1 {
@@ -2261,10 +2208,6 @@ button:focus-visible {
   margin-bottom: 55px;
 }
 
-.news-header .eyebrow {
-  margin-bottom: 22px;
-}
-
 .news-header h2 {
   margin: 0;
   font-family: var(--font-display);
@@ -2620,18 +2563,6 @@ button:focus-visible {
   padding: 90px var(--page-padding) 90px 35px;
 }
 
-/* EYEBROW */
-
-.about-copy > .eyebrow {
-  margin: 0 0 24px;
-
-  color: var(--orange);
-  font-family: var(--font-body);
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-}
 
 /* HEADLINE */
 
@@ -2654,7 +2585,7 @@ button:focus-visible {
 
 /* BODY COPY */
 
-.about-copy > p:not(.eyebrow) {
+.about-copy > p {
   max-width: 620px;
   margin: 0 0 22px;
 
@@ -2728,7 +2659,7 @@ button:focus-visible {
     margin-bottom: 28px;
   }
 
-  .about-copy > p:not(.eyebrow) {
+  .about-copy > p {
     font-size: 15px;
     line-height: 1.75;
   }
