@@ -130,11 +130,32 @@
 .showcase-switch button, .showcase-pages button { min-height: 44px; padding: 10px; }
 .showcase-switch button:hover { background: #0002; }
 .showcase-switch span, .showcase-pages { font-size: 16px; }
-.showcase-pages button[aria-pressed="true"] {
+.showcase-pages { margin-top: 14px; }
+.showcase-pages button {
+  min-width: 72px;
+  min-height: 52px;
+  background: var(--cream);
+  color: var(--maroon);
   font-weight: 700;
-  text-decoration: underline;
-  text-underline-offset: 5px;
+  border-radius: 9%;
 }
+.showcase-pages button:hover { background: var(--pale-orange); }
+.showcase-pages button[aria-pressed="true"],
+.resources .showcase-viewer .work-link,
+.resources .resource-entry .work-link {
+  background: var(--maroon);
+  color: var(--cream);
+}
+.resources :is(.showcase-viewer, .resource-entry) .work-link {
+  padding: 12px 18px;
+  border: 0;
+  border-radius: 9%;
+}
+.resources :is(.showcase-viewer, .resource-entry) .work-link:hover {
+  background: var(--ink);
+}
+.resources .showcase-viewer :is(button, a):focus-visible { outline-color: var(--white); }
+.resources .resource-entry .work-link:focus-visible { outline-color: var(--maroon); }
 .resources .showcase-viewer .work-link { margin: 14px auto 0; }
 @media (max-width: 900px) {
   .resources > .template-showcase { grid-template-columns: 1fr; gap: 40px; }
@@ -143,7 +164,8 @@
 }
 @media (max-width: 480px) {
   .showcase-switch h2 { font-size: 26px; }
-  .showcase-switch, .showcase-pages { gap: 2px; }
+  .showcase-switch { gap: 2px; }
+  .showcase-pages { gap: 8px; }
 }
 /* Keep the corners of interior pages readable. */
 .showcase-scene[data-interior="true"] .showcase-print { visibility: hidden; }

@@ -23,6 +23,17 @@ test("only an authenticated subscriber can read private templates and images", a
   assert.equal(items.length, resources.length);
   assert.equal(items.filter(item => !item.privatePreview).length, 8);
   assert(items.every(item => !item.url));
+  // Exercise Netlify's environment-only path without the Vite middleware.
+  const templates = {
+    [items[0].id]: "https://canva.link/test-id",
+    [items[1].name]: "https://canva.link/test-name",
+    [items[2].id]: "https://www.canva.com/design/example/edit",
+  };
+  process.env.FREE_CANVA_LINKS = JSON.stringify(templates);
+  const released = await (await request("", cookie)).json();
+  assert.deepEqual(released.filter(item => item.url).map(item => item.url),
+    [templates[items[0].id], templates[items[1].name]]);
+  delete process.env.FREE_CANVA_LINKS;
   assert.equal((await request("", cookie + "x")).status, 401);
   assert.equal((await request("", cookie)).status, 200);
   const item = items.find(entry => entry.privatePreview);

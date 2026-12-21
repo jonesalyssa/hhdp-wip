@@ -302,9 +302,7 @@ export function Downloads() {
 
   async function submit(event) {
     event.preventDefault();
-    const body = items
-      ? { logout: true }
-      : { password: event.currentTarget.elements.password.value };
+    const body = { password: event.currentTarget.elements.password.value };
     event.currentTarget.reset();
     setPending(true);
     setError("");
@@ -330,8 +328,8 @@ export function Downloads() {
             email to unlock the full library.
           </p>
         )}
-        <form className="library-access" onSubmit={submit}>
-          {!items && (
+        {!items && (
+          <form className="library-access" onSubmit={submit}>
             <label className="form-field">
               Library password
               <input
@@ -341,16 +339,11 @@ export function Downloads() {
                 autoComplete="current-password"
               />
             </label>
-          )}
-          <button className="work-link" disabled={pending}>
-            {pending
-              ? "Please wait…"
-              : items
-                ? "Lock library"
-                : "Unlock library"}{" "}
-            <ArrowRight />
-          </button>
-        </form>
+            <button className="work-link" disabled={pending}>
+              {pending ? "Please wait…" : "Unlock library"} <ArrowRight />
+            </button>
+          </form>
+        )}
         {error && <p role="alert">{error}</p>}
         {!items && (
           <p>

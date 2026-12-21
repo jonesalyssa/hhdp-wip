@@ -11,7 +11,7 @@ const sign = (secret, expiry) => createHmac("sha256", secret)
   .update("library:" + expiry).digest("base64url");
 
 function templateUrl(item, links, local) {
-  const value = local?.[item.name] ?? (item.status === "available" && links?.[item.id]);
+  const value = local?.[item.name] ?? links?.[item.id] ?? links?.[item.name];
   if (!value || !URL.canParse(value)) return null;
   const url = new URL(value);
   if (url.protocol !== "https:" || url.username || url.password || url.port) return null;

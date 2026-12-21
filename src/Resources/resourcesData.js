@@ -2,7 +2,6 @@
 export function template(id, slug, name, industry, category, format, cover, second, third) {
   return {
     id, slug, name, industry, category, format,
-    status: "preview",
     previews: [cover, second, third].map((detail, index) => ({
       file: index ? `preview-${index + 1}.webp` : "cover.webp",
       caption: index ? `Page ${index + 1}` : "Cover",

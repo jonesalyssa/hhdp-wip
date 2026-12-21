@@ -16,14 +16,14 @@ This ignored file is only for local Vite testing. Keep production links in Netli
 
 ## Configuration
 
-- Use HHDPWeb as the Netlify base directory and dist as the publish directory.
+- Use the repository root (HHDPWeb) as the Netlify base directory and dist as the publish directory.
   netlify.toml includes the private images in the free-resource function.
 - Set RESOURCE_PASSWORD in the function runtime to a long random shared
   password. It stays valid until changed. A signed HttpOnly cookie maintains
   access for 24 hours. Rotation invalidates outstanding cookies.
-- Set FREE_CANVA_LINKS in the function runtime to a JSON object mapping IDs to
-  customer template URLs. Keep author links private. To release a template,
-  use { ...template(...), status: "available" } in its catalog entry.
+- Set FREE_CANVA_LINKS in the function runtime to a JSON object mapping IDs or exact
+  template names to customer template URLs. Only listed links are enabled.
+  Keep author links private. Redeploy after changing function variables.
 - The Microsoft Forms signup URL in Resources.jsx can be overridden with VITE_NEWSLETTER_URL. Configure the newsletter provider to send confirmed
   subscribers the password and /resources/downloads in their welcome email.
   The website does not send email or verify subscription status.
